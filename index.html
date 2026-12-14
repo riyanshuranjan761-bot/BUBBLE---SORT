@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bubble Sort Ocean</title>
+<meta name="claude:search" content="An interactive bubble sort visualizer where every number is a glass bubble floating in an underwater ocean scene. Press play or step to watch neighbouring bubbles compare and swap until sorted. Controls for speed, bubble count and shuffle. Also known as a sorting algorithm animation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rays" aria-hidden="true"></div>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+<svg class="fish" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16C14 2 40 2 52 16 40 30 14 30 2 16Z" fill="#ff9d5c"/><path d="M50 16 63 5v22Z" fill="#ff7b6b"/><circle cx="16" cy="13" r="2.4" fill="#031425"/></svg>
+
+<main>
+  <header>
+    <h1>Bubble Sort Ocean</h1>
+    <p>Each bubble holds a number. The biggest bubbles drift to the right, one neighbour swap at a time.</p>
+  </header>
+
+  <div class="panel" role="group" aria-label="Controls">
+    <button class="primary" id="play">Play</button>
+    <button id="step">Step</button>
+    <button class="ghost" id="shuffle">Shuffle</button>
+    <label>Speed <input type="range" id="speed" min="1" max="10" value="6" aria-label="Speed"></label>
+    <label>Bubbles <input type="range" id="count" min="5" max="20" value="12" aria-label="Number of bubbles"></label>
+  </div>
+
+  <div class="entry">
+    <input id="nums" type="text" inputmode="decimal" autocomplete="off" placeholder="Type your numbers, like 42, 7, 19, 88, 3" aria-label="Your numbers, separated by commas or spaces">
+    <button class="primary" id="apply">Make bubbles</button>
+  </div>
+  <div class="stage" id="stage" aria-live="off"></div>
+  <p id="status" role="status">Press Play to start sorting.</p>
+
+  <div class="hud">
+    <div><b id="sPass">0</b><span>Pass</span></div>
+    <div><b id="sCmp">0</b><span>Comparisons</span></div>
+    <div><b id="sSwap">0</b><span>Swaps</span></div>
+  </div>
+</main>
+
+<div class="seabed" aria-hidden="true">
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
+    <path d="M0 70C150 50 300 90 480 68S840 50 1000 72 1150 60 1200 66V110H0Z" fill="#b8975a"/>
+    <path d="M0 88C200 72 380 100 600 86S980 74 1200 90V110H0Z" fill="#8f7342"/>
+    <g fill="#1fa37a">
+      <path class="weed" d="M120 72c-18-24 12-34-2-60 22 16 6 34 14 60Z"/>
+      <path class="weed" d="M470 70c-16-20 10-30-2-52 20 14 4 30 12 52Z"/>
+      <path class="weed" d="M900 72c-20-26 14-36-2-64 24 18 8 38 16 64Z"/>
+      <path class="weed" d="M1080 70c-14-18 8-28-2-48 18 12 4 28 10 48Z"/>
+    </g>
+  </svg>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
